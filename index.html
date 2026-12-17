@@ -185,9 +185,6 @@
   .loc dl { margin: 0; display: grid; gap: 1.5rem; }
   .loc dt { font-weight: 700; margin-bottom: .2rem; }
   .loc dd { margin: 0; color: var(--ink-soft); }
-  .hours { width: 100%; border-collapse: collapse; }
-  .hours td { padding: .3rem 0; border-bottom: 1px dashed var(--line); }
-  .hours td:last-child { text-align: right; }
   .map { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--paper-2); }
   .map iframe { width: 100%; height: 100%; border: 0; display: block; }
   @media (max-width: 760px) { .loc { grid-template-columns: 1fr; } }
@@ -195,7 +192,7 @@
   /* Contacto */
   #contacto { background: var(--paper-2); }
   .channels { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  .channels a {
+  .channels a, .channels .channel {
     display: flex; flex-direction: column; gap: .3rem; padding: 1.5rem;
     text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
   }
@@ -302,7 +299,7 @@
           <ul>
             <li><strong>Médico clínico</strong><p>Consultas generales, chequeos de rutina y seguimiento de presión, diabetes y colesterol.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno con médico clínico.">Pedir turno</a></li>
             <li><strong>Cardiología</strong><p>Evaluación del corazón y control del riesgo cardiovascular.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno de cardiología.">Pedir turno</a></li>
-            <li><strong>Nutricionista</strong><p>Plan de alimentación personalizado para tus objetivos y tu salud.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno con nutricionista.">Pedir turno</a></li>
+            <li><strong>Nutricionista</strong><p>Planes de alimentación personalizados para tus objetivos y tu salud, dietas para bajar de peso, diabéticos, hipertensos, celíacos y otros.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno con nutricionista.">Pedir turno</a></li>
           </ul>
         </div>
 
@@ -311,22 +308,22 @@
           <ul>
             <li><strong>Electrocardiograma</strong><p>Registra la actividad eléctrica del corazón. Es rápido e indoloro.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para electrocardiograma.">Pedir turno</a></li>
             <li><strong>MAPA</strong><p>Monitoreo de la presión arterial durante 24 horas mientras hacés tu vida normal.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para MAPA (monitoreo de presión de 24 horas).">Pedir turno</a></li>
-            <li><strong>Holter</strong><p>Registro del ritmo cardíaco durante 24 horas con un equipo pequeño y portátil.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para Holter.">Pedir turno</a></li>
+            <li><strong>Holter</strong><p>Registro del ritmo cardíaco durante 24 horas con un equipo pequeño y portátil que no interfiere con tu actividad habitual.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para Holter.">Pedir turno</a></li>
           </ul>
         </div>
 
         <div class="group">
           <div class="group-head"><h3>Imágenes y laboratorio</h3><img src="img/servicio-laboratorio.webp" width="800" height="600" loading="lazy" alt="Tubos para muestras de sangre ordenados en una gradilla de laboratorio"></div>
           <ul>
-            <li><strong>Ecografías</strong><p>Estudios por imágenes con ultrasonido, sin radiación.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para una ecografía.">Pedir turno</a></li>
-            <li><strong>Análisis de laboratorio</strong><p>Extracción y análisis clínicos. Consultanos la preparación antes de venir.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para análisis de laboratorio.">Pedir turno</a></li>
+            <li><strong>Ecografías</strong><p>Ecografías de la mujer, todas las generales y especiales.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para una ecografía.">Pedir turno</a></li>
+            <li><strong>Análisis de laboratorio</strong><p>Análisis clínicos de baja y alta complejidad.</p></li>
           </ul>
         </div>
 
         <div class="group">
           <div class="group-head"><h3>Aptos y evaluaciones</h3><img src="img/servicio-aptos-fisicos.webp" width="800" height="600" loading="lazy" alt="Planilla en blanco sobre un portapapeles junto a un estetoscopio"></div>
           <ul>
-            <li><strong>Fichas médicas</strong><p>Aptos físicos para escuela, club, gimnasio o trabajo.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para ficha médica / apto físico.">Pedir turno</a></li>
+            <li><strong>Fichas médicas</strong><p>Apto físico para escuela, facultad, pileta, gimnasio, trabajo.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para ficha médica / apto físico.">Pedir turno</a></li>
             <li><strong>Valoración prequirúrgica</strong><p>Evaluación clínica y cardiológica antes de una cirugía.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para valoración prequirúrgica.">Pedir turno</a></li>
           </ul>
         </div>
@@ -334,7 +331,7 @@
         <div class="group">
           <div class="group-head"><h3>Rehabilitación</h3><img src="img/servicio-kinesiologia.webp" width="800" height="600" loading="lazy" alt="Kinesiólogo trabajando la rodilla de un paciente acostado en una camilla"></div>
           <ul>
-            <li><strong>Fisioterapia y kinesiología</strong><p>Tratamiento de lesiones, dolores y recuperación después de una cirugía.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno de kinesiología.">Pedir turno</a></li>
+            <li><strong>Fisioterapia y kinesiología</strong><p>Tratamiento de lesiones articulares y musculares, terapia para el manejo del dolor, rehabilitación postquirúrgica.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno de kinesiología.">Pedir turno</a></li>
           </ul>
         </div>
 
@@ -364,17 +361,6 @@
             <dd class="js-address">Dirección a completar</dd>
           </div>
           <div>
-            <dt>Horarios de atención</dt>
-            <dd>
-              <!-- EDITAR: horarios -->
-              <table class="hours">
-                <tr><td>Lunes a viernes</td><td>8 a 20 h</td></tr>
-                <tr><td>Sábados</td><td>8 a 12 h</td></tr>
-                <tr><td>Domingos y feriados</td><td>Cerrado</td></tr>
-              </table>
-            </dd>
-          </div>
-          <div>
             <a class="btn btn-line js-maps" href="#" target="_blank" rel="noopener">Cómo llegar</a>
           </div>
         </dl>
@@ -389,11 +375,11 @@
       <h2>Contacto</h2>
       <div class="channels">
         <a class="js-wa" href="#turno" data-msg="Hola, tengo una consulta.">
-          <span>WhatsApp</span><b class="js-wa-label">Escribinos</b>
+          <span>WhatsApp y teléfono</span><b class="js-wa-label">Escribinos</b>
         </a>
-        <a class="js-tel" href="#">
-          <span>Teléfono</span><b class="js-tel-label">A completar</b>
-        </a>
+        <div class="channel">
+          <span>Facebook</span><b>Centro Médico Salud Integral</b>
+        </div>
         <a href="https://www.instagram.com/centro.medico.salud.integral/" target="_blank" rel="noopener">
           <span>Instagram</span><b>@centro.medico.salud.integral</b>
         </a>
@@ -461,9 +447,11 @@
       if (label) label.textContent = CONFIG.whatsappVisible || "+" + waNumber;
     }
 
-    if (CONFIG.telefonoVisible) {
-      document.querySelector(".js-tel-label").textContent = CONFIG.telefonoVisible;
-      document.querySelector(".js-tel").href = "tel:" + (CONFIG.telefonoMarcar || CONFIG.telefonoVisible).replace(/[^\d+]/g, "");
+    const telLabel = document.querySelector(".js-tel-label");
+    const telLink = document.querySelector(".js-tel");
+    if (CONFIG.telefonoVisible && telLabel && telLink) {
+      telLabel.textContent = CONFIG.telefonoVisible;
+      telLink.href = "tel:" + (CONFIG.telefonoMarcar || CONFIG.telefonoVisible).replace(/[^\d+]/g, "");
     }
 
     if (CONFIG.direccion) {

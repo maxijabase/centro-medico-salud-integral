@@ -98,7 +98,7 @@
   }
   .hero-doc {
     display: inline-block; font-size: .98rem; color: var(--go); font-weight: 700;
-    background: var(--tint); padding: .35rem .85rem; border-radius: 999px; margin-bottom: 1.25rem;
+    background: var(--tint); padding: .35rem .85rem; border-radius: 999px; margin-top: 1.25rem;
   }
   .hero h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); font-weight: 700; max-width: 14ch; letter-spacing: -0.025em; }
   .hero-lead { margin-top: 1.25rem; max-width: 46ch; font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--ink-soft); }
@@ -138,6 +138,7 @@
     padding: 1rem clamp(1.25rem, 3vw, 2rem);
   }
   .group-head { padding-top: 1.15rem; }
+  .group-head img + img { margin-top: 0; }
   .group-head h3 { font-family: var(--body); font-weight: 700; font-size: 1rem; color: var(--go); }
   .group-head img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-top: .9rem; margin-bottom: 1rem; background: var(--tint); }
   .group ul { list-style: none; margin: 0; padding: 0; }
@@ -158,6 +159,7 @@
     .group { grid-template-columns: 1fr; gap: .5rem; }
     .group-head { padding-top: .75rem; }
     .group-head img { aspect-ratio: 16 / 7; margin-bottom: .25rem; }
+    .group-head img + img { display: none; }
     .group li { grid-template-columns: 1fr; }
     .group li a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .4rem; }
   }
@@ -192,7 +194,7 @@
   /* Contacto */
   #contacto { background: var(--paper-2); }
   .channels { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  .channels a, .channels .channel {
+  .channels a {
     display: flex; flex-direction: column; gap: .3rem; padding: 1.5rem;
     text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
   }
@@ -252,8 +254,8 @@
   <div class="hero" id="inicio">
     <div class="wrap hero-grid">
       <div>
-      <p class="hero-doc">Dr. Guillermo Zeitunlián</p>
       <h1>Centro Médico Salud Integral</h1>
+      <p class="hero-doc">Director médico: Dr. Guillermo Zeitunlián</p>
       <p class="hero-lead">Consultas, estudios cardiológicos, imágenes, laboratorio y rehabilitación en un mismo lugar.</p>
       <div class="actions">
         <a class="btn btn-go js-wa" href="#turno" data-msg="Hola, quisiera solicitar un turno.">
@@ -277,13 +279,13 @@
       <div>
         <h2>Quiénes somos</h2>
         <!-- EDITAR: texto de presentación -->
-        <p>Somos un centro médico de atención ambulatoria dirigido por el Dr. Guillermo Zeitunlián. Reunimos clínica médica, cardiología, estudios diagnósticos y rehabilitación para que puedas resolver tus controles de salud sin ir de un lugar a otro.</p>
+        <p>Somos un centro médico dedicado al cuidado integral de la salud, comprometido con brindar atención médica de calidad, basada en el conocimiento científico, la responsabilidad profesional y el trato cálido, cordial y amable.</p>
       </div>
       <div>
         <h2>Nuestro objetivo</h2>
         <!-- EDITAR: objetivo del centro -->
         <p>Acompañar a cada paciente con una atención cercana y completa: escuchar, estudiar lo necesario y explicar con claridad cada diagnóstico y tratamiento.</p>
-        <p>Creemos que la prevención y el seguimiento a tiempo son la mejor forma de cuidar la salud.</p>
+        <p>Nuestro compromiso es trabajar por la salud y el bienestar de las personas, acompañándolas en cada etapa de la vida.</p>
       </div>
     </div>
   </section>
@@ -293,48 +295,28 @@
     <div class="wrap">
       <h2>Servicios de salud</h2>
       <div class="groups">
-
         <div class="group">
-          <div class="group-head"><h3>Consultas</h3><img src="img/servicio-consultas.webp" width="800" height="600" loading="lazy" alt="Estetoscopio y tensiómetro sobre una camilla"></div>
+          <div class="group-head">
+            <img src="img/servicio-consultas.webp" width="800" height="600" loading="lazy" alt="Estetoscopio y tensiómetro sobre una camilla">
+            <img src="img/servicio-presion-arterial.webp" width="800" height="600" loading="lazy" alt="Medición de la presión arterial con un tensiómetro digital en el brazo">
+            <img src="img/servicio-laboratorio.webp" width="800" height="600" loading="lazy" alt="Tubos para muestras de sangre ordenados en una gradilla de laboratorio">
+            <img src="img/servicio-aptos-fisicos.webp" width="800" height="600" loading="lazy" alt="Planilla en blanco sobre un portapapeles junto a un estetoscopio">
+            <img src="img/servicio-kinesiologia.webp" width="800" height="600" loading="lazy" alt="Kinesiólogo trabajando la rodilla de un paciente acostado en una camilla">
+          </div>
           <ul>
-            <li><strong>Médico clínico</strong><p>Consultas generales, chequeos de rutina y seguimiento de presión, diabetes y colesterol.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno con médico clínico.">Pedir turno</a></li>
-            <li><strong>Cardiología</strong><p>Evaluación del corazón y control del riesgo cardiovascular.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno de cardiología.">Pedir turno</a></li>
-            <li><strong>Nutricionista</strong><p>Planes de alimentación personalizados para tus objetivos y tu salud, dietas para bajar de peso, diabéticos, hipertensos, celíacos y otros.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno con nutricionista.">Pedir turno</a></li>
-          </ul>
-        </div>
-
-        <div class="group">
-          <div class="group-head"><h3>Corazón y presión</h3><img src="img/servicio-presion-arterial.webp" width="800" height="600" loading="lazy" alt="Medición de la presión arterial con un tensiómetro digital en el brazo"></div>
-          <ul>
+            <li><strong>Médico clínico</strong><p>Consultas generales, chequeos de rutina, prevención, tratamiento y seguimiento de tu salud.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno con médico clínico.">Pedir turno</a></li>
+            <li><strong>Cardiología</strong><p>Evaluación general del corazón y control de riesgo cardiovascular. Examen de los problemas de presión arterial.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno de cardiología.">Pedir turno</a></li>
             <li><strong>Electrocardiograma</strong><p>Registra la actividad eléctrica del corazón. Es rápido e indoloro.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para electrocardiograma.">Pedir turno</a></li>
             <li><strong>MAPA</strong><p>Monitoreo de la presión arterial durante 24 horas mientras hacés tu vida normal.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para MAPA (monitoreo de presión de 24 horas).">Pedir turno</a></li>
             <li><strong>Holter</strong><p>Registro del ritmo cardíaco durante 24 horas con un equipo pequeño y portátil que no interfiere con tu actividad habitual.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para Holter.">Pedir turno</a></li>
-          </ul>
-        </div>
-
-        <div class="group">
-          <div class="group-head"><h3>Imágenes y laboratorio</h3><img src="img/servicio-laboratorio.webp" width="800" height="600" loading="lazy" alt="Tubos para muestras de sangre ordenados en una gradilla de laboratorio"></div>
-          <ul>
             <li><strong>Ecografías</strong><p>Ecografías de la mujer, todas las generales y especiales.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para una ecografía.">Pedir turno</a></li>
+            <li><strong>Fisioterapia y kinesiología</strong><p>Tratamiento de lesiones articulares y musculares, terapia para el manejo del dolor, rehabilitación postquirúrgica.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno de kinesiología.">Pedir turno</a></li>
             <li><strong>Análisis de laboratorio</strong><p>Análisis clínicos de baja y alta complejidad.</p></li>
-          </ul>
-        </div>
-
-        <div class="group">
-          <div class="group-head"><h3>Aptos y evaluaciones</h3><img src="img/servicio-aptos-fisicos.webp" width="800" height="600" loading="lazy" alt="Planilla en blanco sobre un portapapeles junto a un estetoscopio"></div>
-          <ul>
             <li><strong>Fichas médicas</strong><p>Apto físico para escuela, facultad, pileta, gimnasio, trabajo.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para ficha médica / apto físico.">Pedir turno</a></li>
             <li><strong>Valoración prequirúrgica</strong><p>Evaluación clínica y cardiológica antes de una cirugía.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno para valoración prequirúrgica.">Pedir turno</a></li>
+            <li><strong>Nutricionista</strong><p>Planes de alimentación personalizados para tus objetivos y tu salud, dietas para bajar de peso, diabéticos, hipertensos, celíacos y otros.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno con nutricionista.">Pedir turno</a></li>
           </ul>
         </div>
-
-        <div class="group">
-          <div class="group-head"><h3>Rehabilitación</h3><img src="img/servicio-kinesiologia.webp" width="800" height="600" loading="lazy" alt="Kinesiólogo trabajando la rodilla de un paciente acostado en una camilla"></div>
-          <ul>
-            <li><strong>Fisioterapia y kinesiología</strong><p>Tratamiento de lesiones articulares y musculares, terapia para el manejo del dolor, rehabilitación postquirúrgica.</p><a class="js-wa" href="#turno" data-msg="Hola, quisiera un turno de kinesiología.">Pedir turno</a></li>
-          </ul>
-        </div>
-
       </div>
     </div>
   </section>
@@ -377,9 +359,9 @@
         <a class="js-wa" href="#turno" data-msg="Hola, tengo una consulta.">
           <span>WhatsApp y teléfono</span><b class="js-wa-label">Escribinos</b>
         </a>
-        <div class="channel">
+        <a href="https://www.facebook.com/saludintegral70" target="_blank" rel="noopener">
           <span>Facebook</span><b>Centro Médico Salud Integral</b>
-        </div>
+        </a>
         <a href="https://www.instagram.com/centro.medico.salud.integral/" target="_blank" rel="noopener">
           <span>Instagram</span><b>@centro.medico.salud.integral</b>
         </a>
